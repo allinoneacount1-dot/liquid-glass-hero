@@ -54,34 +54,43 @@ export default function App() {
           </a>
 
           {/* Desktop Nav Pill */}
-          <div className="hidden lg:flex liquid-glass items-center gap-0.5 rounded-full px-2 py-1.5">
+          <div className="hidden lg:flex liquid-glass items-center gap-0.5 rounded-full px-1.5 py-1.5">
             {navLinks.map((link) => (
               <button
                 key={link.label}
                 type="button"
-                className={`flex items-center gap-1 px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-200 ease-out ${
+                className={`relative flex items-center gap-1 px-4 py-[7px] rounded-full text-[13px] font-medium tracking-wide transition-all duration-200 ease-out ${
                   link.active
-                    ? 'bg-white/15 text-white shadow-[0_0_8px_rgba(255,255,255,0.06)]'
-                    : 'text-white/50 hover:text-white hover:bg-white/[0.06]'
+                    ? 'bg-white/10 text-white'
+                    : 'text-white/45 hover:text-white/80'
                 }`}
               >
                 {link.label}
-                {link.dropdown && <ChevronDown size={13} className="opacity-50 -ml-0.5" />}
+                {link.dropdown && (
+                  <ChevronDown
+                    size={12}
+                    strokeWidth={2.5}
+                    className={`-ml-0.5 transition-colors duration-200 ${
+                      link.active ? 'text-white/60' : 'text-white/30'
+                    }`}
+                  />
+                )}
               </button>
             ))}
           </div>
 
           {/* Desktop CTAs */}
-          <div className="hidden lg:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-1">
             <button
               type="button"
-              className="liquid-glass text-white/80 text-[13px] font-medium tracking-wide px-5 py-2.5 rounded-full hover:text-white hover:bg-white/[0.04] transition-all duration-200 ease-out"
+              className="px-5 py-2 rounded-full text-[13px] font-medium tracking-wide text-white/50 hover:text-white/90 transition-all duration-200 ease-out"
             >
               Log in
             </button>
+            <div className="w-px h-4 bg-white/10 mx-0.5" />
             <button
               type="button"
-              className="bg-white text-black text-[13px] font-semibold tracking-wide px-5 py-2.5 rounded-full shadow-[0_0_12px_rgba(255,255,255,0.15)] hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] hover:bg-white/95 active:scale-[0.97] transition-all duration-200 ease-out"
+              className="bg-white text-black text-[13px] font-semibold tracking-wide px-5 py-2.5 rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.12)] hover:shadow-[0_2px_24px_rgba(255,255,255,0.22)] hover:bg-white/95 active:scale-[0.97] transition-all duration-200 ease-out"
             >
               Begin Now
             </button>
